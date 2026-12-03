@@ -33,26 +33,17 @@ return {
         build = ":TSUpdate",
         config = function()
             local ts = require("nvim-treesitter")
-            ts.setup({
-                highlight = {
-                    disable = function(lang, bufnr)
-                        if lang == "cmake" or lang == "lua" or lang == "vim" then
-                            return true
-                        elseif vim.api.nvim_buf_line_count(bufnr) > 50000 then
-                            return true
-                        else
-                            return false
-                        end
-                    end,
-                    additional_vim_regex_highlighting = false,
-                },
-            })
+            -- main分支setup只接受install_dir，highlight禁用逻辑放到下面的FileType autocmd
+            ts.setup({})
             -- 替换原来 ensure_installed
             ts.install({ "c", "cpp", "yang", "java" })
-            -- ========== 这一段是新增核心！自动开启treesitter高亮 ==========
+            -- 自动开启treesitter高亮
             vim.api.nvim_create_autocmd("FileType", {
                 pattern = { "c", "cpp", "yang", "java" },
                 callback = function(ev)
+                    if vim.api.nvim_buf_line_count(ev.buf) > 50000 then
+                        return
+                    end
                     -- pcall防止parser没装时报错
                     pcall(vim.treesitter.start, ev.buf)
                 end

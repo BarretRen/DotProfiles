@@ -1,35 +1,23 @@
+-- 空的无名buffer在被隐藏时清理（如从空scratch buffer打开文件后留下的buffer 1）
+vim.api.nvim_create_autocmd("BufHidden", {
+    callback = function(ev)
+        local buf = ev.buf
+        -- BufHidden触发时buffer可能仍在窗口中，延迟到事件结束后再删
+        vim.schedule(function()
+            if vim.api.nvim_buf_is_valid(buf) and vim.fn.bufwinid(buf) == -1
+                and vim.api.nvim_buf_get_name(buf) == "" and vim.bo[buf].buftype == ""
+                and vim.api.nvim_buf_line_count(buf) == 1
+                and vim.api.nvim_buf_get_lines(buf, 0, 1, false)[1] == "" then
+                vim.api.nvim_buf_delete(buf, { force = true })
+            end
+        end)
+    end,
+})
+
 -- 记忆上次编辑的位置
 vim.api.nvim_create_autocmd("BufReadPost", {
     pattern = { "*" },
     callback = function()
-            -- Get a list of all buffers
-            local buffers = vim.api.nvim_list_bufs()
-            -- Iterate over each buffer
-            for _, bufnr in ipairs(buffers) do
-                -- Check if the buffer is empty and doesn't have a name
-                if vim.api.nvim_buf_is_loaded(bufnr) and vim.api.nvim_buf_get_name(bufnr) == '' and
-                    vim.api.nvim_buf_get_option(bufnr, 'buftype') == '' then
-
-                    -- Get all lines in the buffer
-                    local lines = vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)
-
-                    -- Initialize a variable to store the total number of characters
-                    local total_characters = 0
-
-                    -- Iterate over each line and calculate the number of characters
-                    for _, line in ipairs(lines) do
-                        total_characters = total_characters + #line
-                    end
-
-                    -- Close the buffer if it's empty:
-                    if total_characters == 0 then
-                        vim.api.nvim_buf_delete(bufnr, {
-                            force = true
-                        })
-                    end
-                end
-            end
-
         if vim.fn.line("'\"") > 0 and vim.fn.line("'\"") <= vim.fn.line("$") then
             vim.fn.setpos(".", vim.fn.getpos("'\""))
             -- how do I center the buffer in a sane way??
@@ -83,8 +71,8 @@ vim.api.nvim_create_autocmd("FileType", {
 -- keep layout after delete buffer
 vim.api.nvim_create_user_command("BufferDelete", function(ctx)
     ---@diagnostic disable-next-line: missing-parameter
-    local file_exists = vim.fn.filereadable(vim.fn.expand("%p"))
-    local modified = vim.api.nvim_buf_get_option(0, "modified")
+    local file_exists = vim.fn.filereadable(vim.fn.expand("%:p"))
+    local modified = vim.bo[0].modified
 
     if file_exists == 0 and modified then
         local user_choice = vim.fn.input("The file is not saved, whether to force delete? Press enter or input [y/n]:")

@@ -189,7 +189,6 @@ return {
         lazy = false,
         opts = {
             picker = {
-                history = { enabled = false },
                 winblend = 20,
                 layout = {
                     preset = "vertical",
@@ -222,14 +221,14 @@ return {
                 exclude = {
                     "*.d", "*.o",
                     "vendor/*",
-                    "%.lock",
+                    "*.lock",
                     "__pycache__/*",
-                    "%.sqlite3",
-                    "%.ipynb",
+                    "*.sqlite3",
+                    "*.ipynb",
                     "node_modules/*",
-                    "%.jpg", "%.jpeg", "%.png", "%.svg", "%.otf", "%.ttf",
+                    "*.jpg", "*.jpeg", "*.png", "*.svg", "*.otf", "*.ttf",
                     ".git/",
-                    "%.webp",
+                    "*.webp",
                     ".dart_tool/",
                     ".github/",
                     ".gradle/",
@@ -242,23 +241,22 @@ return {
                     "gradle/",
                     "node_modules/",
                     "target/",
-                    "%.pdb", "%.dll", "%.class", "%.exe", "%.cache",
-                    "%.ico", "%.pdf", "%.dylib", "%.jar", "%.docx", "%.met",
+                    "*.pdb", "*.dll", "*.class", "*.exe", "*.cache",
+                    "*.ico", "*.pdf", "*.dylib", "*.jar", "*.docx", "*.met",
                     "smalljre_*/*",
                     ".vale/",
                 },
                 sources = {
                     explorer = {
-                        show_root = true,
+                        hidden = false,
+                        auto_close = false,
+                        focus = "list",
+                        layout = { layout = { width = 40 } },
                         git_status = false,
                         git_status_open = false,
                         git_untracked = false,
                     },
-                    projects = {
-                        session = false,
-                    },
                     grep = {
-                        debounce = 1000,   -- 停止输入 1s 后才触发搜索
                         args = {
                             "-u",
                             "--color=never",
@@ -272,24 +270,9 @@ return {
                     },
                 },
             },
-            session = {
-                enable = false, -- 关闭snacks自带session相关模块
-            },
              -- ===== explorer 文件管理器（替代 oil.nvim / nvim-tree） =====
-            explorer = {
-                -- 是否显示隐藏文件（原 nvim-tree 默认不显示，但可开启）
-                hidden = true,
-                -- 窗口宽度（与之前 nvim-tree 的 width = 40 一致）
-                width = 40,
-                -- 自动关闭 explorer 当打开文件时（保持行为与之前类似）
-                auto_close = false,
-                -- 是否在 root 目录显示项目名（类似原 root_folder_label）
-                show_root = true,
-                -- 排序方式
-                sort = { "type", "name" },
-                -- 启动时自动聚焦
-                focus = true,
-            },
+             -- 配置位于上方 picker.sources.explorer；此模块仅有 replace_netrw / trash 两个选项
+            explorer = {},
             -- ===== terminal 浮动终端（替代 FTerm） =====
             terminal = {
                 -- 可选配置，默认已合理
