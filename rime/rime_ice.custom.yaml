@@ -1,0 +1,6 @@
+patch:
+  # 全局：新开输入时默认英文（A）；0=中文，1=英文
+  switches:
+    - name: ascii_mode
+      states: [中, A]
+      reset: 1
