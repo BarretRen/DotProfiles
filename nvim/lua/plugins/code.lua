@@ -16,11 +16,11 @@ return {
         --     "nvim-telescope/telescope.nvim",
         -- },
         keys = {
-            {"fr", ":cexp[]<cr>:Gtagsfr -r <C-R>=expand(\"<cword>\")<cr><cr>"},
-            {"fd", ":cexp[]<cr>:Gtagsfd <C-R>=expand(\"<cword>\")<cr><cr>"},
-            {"fg", ":cexp[]<cr>:Gtagsfg<cr>"},
-            {"fa", ":cexp[]<cr>:Gtagsfa<cr>"},
-            {"fs", ":cexp[]<cr>:Gtagsfs<cr>"},
+            {"fr", ":Gtagsfr -r <C-R>=expand(\"<cword>\")<cr><cr>"},
+            {"fd", ":Gtagsfd <C-R>=expand(\"<cword>\")<cr><cr>"},
+            {"fg", ":Gtagsfg<cr>"},
+            {"fa", ":Gtagsfa<cr>"},
+            {"fs", ":Gtagsfs<cr>"},
         },
         init = function()
             vim.g.Gtags_OpenQuickfixWindow = 0

@@ -99,10 +99,65 @@ vim.api.nvim_create_user_command("ShowJumpQf", function(ctx)
     end
 end, { desc = "check if need to show snacks quickfix or jump to first one" })
 
+-- 选择quickfix历史条目, 切换后打开quickfix picker
+vim.api.nvim_create_user_command("QuickfixHistory", function()
+    local count = vim.fn.getqflist({ nr = "$" }).nr
+    if count == 0 then
+        vim.notify("Quickfix history is empty", vim.log.levels.INFO)
+        return
+    end
+    local cur = vim.fn.getqflist({ nr = 0 }).nr
+    local items = {}
+    for i = 1, count do
+        local info = vim.fn.getqflist({ nr = i, items = 1, size = 1, title = 1 })
+        -- 优先显示查询符号(Gtagsf*写入的title), 否则用首条结果内容
+        local label = info.title
+        if label == "" or label:match("^:") then
+            label = "empty"
+            local first = info.items[1]
+            if first then
+                local file = first.bufnr > 0 and vim.fn.fnamemodify(vim.api.nvim_buf_get_name(first.bufnr), ":t") or ""
+                label = ("%s:%d %s"):format(file, first.lnum, first.text)
+            end
+        end
+        items[#items + 1] = {
+            idx = i,
+            text = ("[%d/%d] (%d) %s"):format(i, count, info.size, label),
+        }
+    end
+    require("snacks").picker.pick({
+        source = "quickfix_history",
+        title = "Quickfix History",
+        items = items,
+        format = "text",
+        -- 默认选中当前条目
+        on_show = function(picker)
+            picker.list:view(cur)
+        end,
+        confirm = function(picker, item)
+            picker:close()
+            if item then
+                vim.fn.setqflist({}, "a", { nr = item.idx })
+                vim.schedule(function()
+                    require("snacks").picker.qflist()
+                end)
+            end
+        end,
+    })
+end, { desc = "pick a quickfix history entry and open it" })
+
+-- 把查询符号写入当前qf列表title, 供QuickfixHistory显示
+local function set_qf_title(symbol)
+    if vim.fn.getqflist({ size = 1 }).size > 0 then
+        vim.fn.setqflist({}, "a", { title = symbol })
+    end
+end
+
 vim.api.nvim_create_user_command("Gtagsfd", function(ctx)
     local symbol = ctx.args
     if symbol:len() ~= 0 then
         vim.cmd("Gtags " .. symbol)
+        set_qf_title(symbol)
         vim.cmd("ShowJumpQf")
     end
 end, { bang=true, nargs = "+", complete = "custom,GtagsCandidate", desc = "symbol define via Gtags" })
@@ -115,6 +170,7 @@ vim.api.nvim_create_user_command("Gtagsfr", function(ctx)
         if qf_counts == 0 then
             vim.cmd("Gtags -s " .. symbol)
         end
+        set_qf_title(symbol)
         vim.cmd("ShowJumpQf")
     end
 end, { bang=true, nargs = "+", complete = "custom,GtagsCandidate", desc = "symbol reference via Gtags" })
@@ -123,6 +179,7 @@ vim.api.nvim_create_user_command("Gtagsfg", function(ctx)
     local symbol = vim.fn.input("Gtags for pattern: ")
     if symbol:len() ~= 0 then
         vim.cmd("Gtags " .. symbol)
+        set_qf_title(symbol)
         vim.cmd("ShowJumpQf")
     end
 end,
@@ -132,6 +189,7 @@ vim.api.nvim_create_user_command("Gtagsfa", function(ctx)
     local symbol = vim.fn.input("Gtags for pattern: ")
     if symbol:len() ~= 0 then
         vim.cmd("Gtags -g " .. symbol)
+        set_qf_title(symbol)
         vim.cmd("ShowJumpQf")
     end
 end, { desc = "find all symbol via Gtags" })
@@ -140,6 +198,7 @@ vim.api.nvim_create_user_command("Gtagsfs", function(ctx)
     local symbol = vim.fn.input("Gtags for pattern: ")
     if symbol:len() ~= 0 then
         vim.cmd("Gtags -s " .. symbol)
+        set_qf_title(symbol)
         vim.cmd("ShowJumpQf")
     end
 end, { desc = "search symbol via Gtags" })
@@ -147,16 +206,17 @@ end, { desc = "search symbol via Gtags" })
 vim.api.nvim_create_user_command('TigBlame', function()
     local file = vim.fn.expand("%:t")
     local ln = vim.fn.line(".")
-    local path = vim.fn.expand("%:h")
-    vim.cmd("terminal " .. string.format("cd %s && tig blame +%d %s", path, ln, file))
-    -- local termb = require("FTerm"):new({
-    --     -- cmd = "bash",
-    --     dimensions = {
-    --         height = 0.9,
-    --         width = 0.9,
-    --     },
-    -- })
-    -- termb:run(string.format("cd %s && tig blame +%d %s", path, ln, file))
+    local path = vim.fn.expand("%:p:h")
+    -- 浮动全屏终端, tig退出后自动关窗, 不影响窗口布局
+    require("snacks").terminal.open({ "tig", "blame", "+" .. ln, file }, {
+        cwd = path,
+        win = {
+            position = "float",
+            width = 0.99,
+            height = 0.99,
+            border = "rounded",
+        },
+    })
 end, { bang = true })
 
 vim.api.nvim_create_user_command("BufCloseOthers", function(ctx)

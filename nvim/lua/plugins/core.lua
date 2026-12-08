@@ -151,7 +151,10 @@ return {
             local inactive_set = { fg = inactive_fg, bg = inactive_bg, }
             local active_set = { fg = selected_fg, bg = selected_bg, }
             require('lualine').setup{
-                -- options = { theme = "papercolor_dark" },
+                options = {
+                    -- theme = "papercolor_dark",
+                    globalstatus = true, -- 开启全局状态栏
+                },
                 sections = {
                     lualine_c = {{'filename', path=1}, 'lsp_progress'},
                     -- lualine_c = {{'filename', path = 1}},
@@ -310,8 +313,7 @@ return {
             { "<C-f>", function() require("snacks").picker.lines() end, desc = "Find in current buffer" },
             { "fu", function() require("snacks").picker.treesitter() end, desc = "Treesitter symbols" },
             { "fx", function() require("snacks").picker.qflist() end, desc = "Quickfix list" },
-            -- 原 fh 为 quickfixhistory，snacks 无直接对应，暂时映射为 quickfix
-            { "fh", function() require("snacks").picker.qflist() end, desc = "Quickfix (no history)" },
+            { "fh", "<cmd>QuickfixHistory<cr>", desc = "Quickfix history" },
             { "fl", function() require("snacks").picker.loclist() end, desc = "Loclist" },
             { "lu", function() require("snacks").picker.lsp_symbols() end, desc = "LSP document symbols" },
             { "lr", function() require("snacks").picker.lsp_references() end, desc = "LSP references" },
