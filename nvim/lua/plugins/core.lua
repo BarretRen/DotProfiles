@@ -197,6 +197,11 @@ return {
                     preset = "vertical",
                 },
                 layouts = {
+                    vertical = {
+                        layout = {
+                            width = 0.9,
+                        },
+                    },
                     mytelescope = {
                         reverse = true,
                         layout = {
