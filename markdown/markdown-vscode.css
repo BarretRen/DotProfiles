@@ -1,0 +1,691 @@
+/* Markdown 样式：VSCode 预览 / Markdown PDF Plus 导出专用（浅色） */
+
+/* ---------- 变量 ---------- */
+
+:root {
+  --fg-color: #333;
+  --bg-color: #f3f2ee;
+  --h1-color: #933d3f;
+  --h2-color: #933d3f;
+  --h3-color: #1e90ff;
+  --h4-color: #800080;
+  --h5-color: #008b8b;
+  --border-subtle: #ccc;
+  --link-color: #ae3737;
+  --inline-code-bg: #dadada;
+  --inline-code-border: #eaeaea;
+  --pre-bg: #f8f8f8;
+  --blockquote-bg: #f8edda;
+  --blockquote-border: #cdc7bc;
+  --blockquote-color: #777;
+  --table-bg: #fff;
+  --table-bg-alt: #f8f8f8;
+  --hr-color: #ddd;
+  --sidebar-bar: #f66;
+}
+
+/* ---------- 中英文 2:1 等宽对齐 ---------- */
+
+/* CSS 没有 VS Code editor.fullwidthCharacterWidth: "twoCells" 那样的开关，
+   但可以用 @font-face 的 size-adjust 模拟：
+   JetBrains Mono 半角字符宽 0.6em，两个单元格 = 1.2em；
+   微软雅黑全角字符宽 1em，放大 120% 后正好 = 2 个半角单元格。
+   只作用于 CJK/全角字符（unicode-range），拉丁字符仍走 JetBrains Mono。
+   若以后换半角宽度不同的拉丁字体，按 2 × 半角宽 调整百分比（如 Consolas 0.55em → 110%）。
+   旧版 Chromium 不支持 size-adjust 时自动退化为原样，不会报错。 */
+
+@font-face {
+  font-family: "Microsoft YaHei 2Cell";
+  src: local("Microsoft YaHei"), local("微软雅黑");
+  size-adjust: 120%;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF,
+    U+20000-2FA1F;
+}
+
+/* ---------- 重置 ---------- */
+
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* ---------- 页面 ---------- */
+
+body {
+  font-family: "JetBrainsMono NFM", "Microsoft YaHei 2Cell", "微软雅黑", Consolas !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  color: var(--fg-color) !important;
+  background-color: var(--bg-color) !important;
+  padding: 20px !important;
+  margin: 0 auto;
+  word-wrap: break-word;
+  overflow-wrap: break-word !important;
+  max-width: none !important;
+  width: auto !important;
+}
+
+body > *:first-child {
+  margin-top: 0 !important;
+}
+
+body > *:last-child {
+  margin-bottom: 0 !important;
+}
+
+p,
+blockquote,
+ul,
+ol,
+dl,
+table,
+pre {
+  margin: 15px 0;
+}
+
+/* ---------- 标题 ---------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 20px 0 10px;
+  padding: 0 !important;
+  font-weight: 300 !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+:is(h1, h2, h3, h4, h5, h6) code,
+:is(h1, h2, h3, h4, h5, h6) tt {
+  font-size: inherit !important;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+  border-bottom: 1px solid var(--border-subtle) !important;
+  padding-left: 15px !important;
+  position: relative;
+}
+
+h1 {
+  font-size: 28px !important;
+  color: var(--h1-color) !important;
+}
+
+h2 {
+  font-size: 26px !important;
+  color: var(--h2-color) !important;
+}
+
+h3 {
+  font-size: 22px !important;
+  color: var(--h3-color) !important;
+}
+
+h4 {
+  font-size: 20px !important;
+  color: var(--h4-color) !important;
+}
+
+h5 {
+  font-size: 18px !important;
+  color: var(--h5-color) !important;
+}
+
+h6 {
+  font-size: 16px !important;
+}
+
+h2::before,
+h3::before,
+h4::before,
+h5::before,
+h6::before {
+  content: "";
+  width: 5px;
+  background: var(--sidebar-bar) !important;
+  position: absolute;
+  left: 0;
+  height: 75%;
+  top: 12%;
+}
+
+body > h1:first-child,
+body > h1:first-child + h2,
+body > h2:first-child,
+body > h3:first-child,
+body > h4:first-child,
+body > h5:first-child,
+body > h6:first-child,
+a:first-child h1,
+a:first-child h2,
+a:first-child h3,
+a:first-child h4,
+a:first-child h5,
+a:first-child h6 {
+  margin-top: 0;
+  padding-top: 0 !important;
+}
+
+h1 + p,
+h2 + p,
+h3 + p,
+h4 + p,
+h5 + p,
+h6 + p {
+  margin-top: 10px;
+}
+
+/* ---------- 链接 ---------- */
+
+a {
+  color: var(--link-color) !important;
+  text-decoration: none !important;
+}
+
+a:hover {
+  text-decoration: underline !important;
+}
+
+/* ---------- 列表 ---------- */
+
+ul,
+ol {
+  padding-left: 30px !important;
+}
+
+dl {
+  padding: 0 !important;
+}
+
+dl dt {
+  font-size: 12px !important;
+  font-weight: bold !important;
+  font-style: italic;
+  padding: 0 !important;
+  margin: 15px 0 5px;
+}
+
+dl dd {
+  margin: 0 0 15px;
+  padding: 0 15px !important;
+}
+
+/* ---------- 间距 ---------- */
+
+ul li > :first-child,
+ol li > :first-child,
+ul li ul:first-of-type,
+ol li ol:first-of-type,
+ul li ol:first-of-type,
+ol li ul:first-of-type,
+dl dt > :first-child,
+dl dd > :first-child,
+blockquote > :first-child {
+  margin-top: 0;
+}
+
+ul ul,
+ul ol,
+ol ol,
+ol ul,
+dl dt > :last-child,
+dl dd > :last-child,
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 代码 ---------- */
+
+html body pre code,
+html body pre tt,
+html body code,
+html body tt {
+  font-size: 14px !important;
+  font-family: "JetBrainsMono NFM", "Microsoft YaHei 2Cell", "微软雅黑", Consolas !important;
+}
+
+html body code,
+html body tt {
+  color: var(--fg-color) !important;
+  background-color: var(--inline-code-bg) !important;
+  margin: 0;
+  padding: 0 !important;
+  border: 1px solid var(--inline-code-border) !important;
+  border-radius: 3px !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+html body :not(pre) > code *:not([class]) {
+  color: var(--fg-color) !important;
+  background-color: var(--inline-code-bg) !important;
+}
+
+html body pre code,
+html body pre tt {
+  margin: 0;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+}
+
+html body.vscode-body pre > code,
+html body.vscode-body pre > tt {
+  display: block !important;
+}
+
+html body pre,
+html body pre code,
+html body code {
+  white-space: pre-wrap !important;
+  word-break: break-all !important;
+  overflow-wrap: break-word !important;
+  line-break: anywhere !important;
+  overflow: visible !important;
+  overflow-x: visible !important;
+}
+
+html body pre span:not(.lineno):not(.line-number):not(.hljs-ln-numbers),
+html body pre code span:not(.lineno):not(.line-number):not(.hljs-ln-numbers) {
+  display: inline !important;
+  white-space: pre-wrap !important;
+  word-break: break-all !important;
+  overflow-wrap: break-word !important;
+  line-break: anywhere !important;
+}
+
+pre {
+  color: var(--fg-color) !important;
+  background-color: var(--pre-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  font-size: 12px !important;
+  line-height: 19px !important;
+  padding: 6px 10px !important;
+  border-radius: 3px !important;
+}
+
+kbd {
+  background-color: #dddddd !important;
+  background-image: linear-gradient(#f1f1f1, #dddddd) !important;
+  background-repeat: repeat-x;
+  border-color: #dddddd #cccccc #cccccc #dddddd !important;
+  border-radius: 2px !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  font-family: "JetBrainsMono NFM", "Microsoft YaHei 2Cell", "微软雅黑", Consolas !important;
+  line-height: 10px !important;
+  padding: 1px 4px !important;
+}
+
+/* ---------- 引用 ---------- */
+
+blockquote {
+  border-top: 1px dotted var(--blockquote-border) !important;
+  border-bottom: 1px dotted var(--blockquote-border) !important;
+  padding: 0 15px !important;
+  background-color: var(--blockquote-bg) !important;
+  color: var(--blockquote-color) !important;
+}
+
+/* ---------- 分割线 ---------- */
+
+hr {
+  clear: both;
+  margin: 15px 0;
+  height: 0;
+  overflow: hidden;
+  border: none !important;
+  background: transparent !important;
+  border-bottom: 4px solid var(--hr-color) !important;
+  padding: 0 !important;
+}
+
+/* ---------- 表格 ---------- */
+
+table {
+  max-width: 100% !important;
+}
+
+table th {
+  font-weight: bold !important;
+}
+
+table th,
+table td {
+  border: 1px solid var(--border-subtle) !important;
+  padding: 6px 13px !important;
+  overflow-wrap: anywhere !important;
+}
+
+table tr {
+  border-top: 1px solid var(--border-subtle) !important;
+  background-color: var(--table-bg) !important;
+}
+
+table tr:nth-child(2n) {
+  background-color: var(--table-bg-alt) !important;
+}
+
+/* ---------- 图片 ---------- */
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- 任务列表 ---------- */
+
+.task-list {
+  padding-left: 10px !important;
+  margin-bottom: 0;
+}
+
+.task-list li {
+  margin-left: 20px;
+}
+
+.task-list-item {
+  list-style-type: none;
+  padding-left: 10px !important;
+}
+
+.task-list-item label {
+  font-weight: 400 !important;
+}
+
+.task-list-item.enabled label {
+  cursor: pointer;
+}
+
+.task-list-item + .task-list-item {
+  margin-top: 3px;
+}
+
+.task-list-item-checkbox {
+  display: inline-block;
+  margin-left: -20px;
+  margin-right: 3px;
+  vertical-align: 1px;
+}
+
+/* ---------- 代码高亮：highlight.js（与 VSCode 浅色预览一致） ---------- */
+
+html body .hljs-comment,
+html body .hljs-quote,
+html body .hljs-number,
+html body .hljs-class,
+html body .hljs-variable {
+  color: #008000 !important;
+}
+
+html body .hljs-comment,
+html body .hljs-quote {
+  font-style: italic !important;
+}
+
+html body .hljs-keyword,
+html body .hljs-selector-tag,
+html body .hljs-name,
+html body .hljs-tag {
+  color: #0000ff !important;
+}
+
+html body .hljs-built_in,
+html body .hljs-builtin-name {
+  color: #007acc !important;
+}
+
+html body .hljs-string,
+html body .hljs-section,
+html body .hljs-attribute,
+html body .hljs-literal,
+html body .hljs-template-tag,
+html body .hljs-template-variable,
+html body .hljs-type {
+  color: #a31515 !important;
+}
+
+html body .hljs-subst,
+html body .hljs-selector-attr,
+html body .hljs-selector-pseudo,
+html body .hljs-meta,
+html body .hljs-meta-keyword {
+  color: #2b91af !important;
+}
+
+html body .hljs-title,
+html body .hljs-doctag {
+  color: #808080 !important;
+}
+
+html body .hljs-attr {
+  color: #ff0000 !important;
+}
+
+html body .hljs-symbol,
+html body .hljs-bullet,
+html body .hljs-link {
+  color: #00b0e8 !important;
+}
+
+html body .hljs-function,
+html body .hljs-params,
+html body .hljs-formula {
+  color: inherit !important;
+}
+
+html body .hljs-regexp {
+  color: #9a5334 !important;
+}
+
+html body .hljs-meta-string {
+  color: #d69d85 !important;
+}
+
+html body .hljs-selector-id,
+html body .hljs-selector-class {
+  color: #d7ba7d !important;
+}
+
+html body .hljs-emphasis {
+  font-style: italic !important;
+}
+
+html body .hljs-strong {
+  font-weight: bold !important;
+}
+
+/* ---------- 打印 ---------- */
+
+@media print {
+  html,
+  body,
+  body * {
+    -webkit-print-color-adjust: economy !important;
+    print-color-adjust: economy !important;
+    overflow: visible !important;
+  }
+
+  /* 行内代码和表格的背景色保留到 PDF（exact 强制打印，覆盖上面的 economy） */
+
+  html body code,
+  html body tt,
+  table,
+  table tr,
+  table th,
+  table td {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body,
+  div,
+  article,
+  section,
+  pre,
+  pre code {
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  body,
+  article,
+  section,
+  pre,
+  pre code {
+    display: block !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  pre,
+  pre code {
+    border-radius: 0 !important;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    orphans: 1 !important;
+    widows: 1 !important;
+  }
+
+  pre div:not(.gutter):not(.line-numbers-rows) {
+    display: inline !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    border-left: 5px solid var(--sidebar-bar) !important;
+  }
+
+  h2::before,
+  h3::before,
+  h4::before,
+  h5::before,
+  h6::before {
+    display: none !important;
+  }
+
+  img,
+  table tr,
+  kbd,
+  hr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  table {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tfoot {
+    display: table-footer-group;
+  }
+}

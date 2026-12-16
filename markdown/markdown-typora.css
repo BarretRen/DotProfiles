@@ -1,0 +1,786 @@
+/* Markdown 样式：Typora 专用（浅色） */
+
+/* ---------- 变量 ---------- */
+
+:root {
+  --fg-color: #333;
+  --bg-color: #f3f2ee;
+  --h1-color: #933d3f;
+  --h2-color: #933d3f;
+  --h3-color: #1e90ff;
+  --h4-color: #800080;
+  --h5-color: #008b8b;
+  --border-subtle: #ccc;
+  --link-color: #ae3737;
+  --inline-code-bg: #dadada;
+  --inline-code-border: #eaeaea;
+  --pre-bg: #f8f8f8;
+  --blockquote-bg: #f8edda;
+  --blockquote-border: #cdc7bc;
+  --blockquote-color: #777;
+  --table-bg: #fff;
+  --table-bg-alt: #f8f8f8;
+  --hr-color: #ddd;
+  --sidebar-bar: #f66;
+}
+
+/* ---------- 中英文 2:1 等宽对齐 ---------- */
+
+/* CSS 没有 VS Code editor.fullwidthCharacterWidth: "twoCells" 那样的开关，
+   但可以用 @font-face 的 size-adjust 模拟：
+   JetBrains Mono 半角字符宽 0.6em，两个单元格 = 1.2em；
+   微软雅黑全角字符宽 1em，放大 120% 后正好 = 2 个半角单元格。
+   只作用于 CJK/全角字符（unicode-range），拉丁字符仍走 JetBrains Mono。
+   若以后换半角宽度不同的拉丁字体，按 2 × 半角宽 调整百分比（如 Consolas 0.55em → 110%）。
+   旧版 Chromium 不支持 size-adjust 时自动退化为原样，不会报错。 */
+
+@font-face {
+  font-family: "Microsoft YaHei 2Cell";
+  src: local("Microsoft YaHei"), local("微软雅黑");
+  size-adjust: 120%;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF,
+    U+20000-2FA1F;
+}
+
+/* ---------- 重置 ---------- */
+
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* ---------- 页面 ---------- */
+
+/* body 背景保持米色：Typora 菜单栏/窗口颜色取自 body 背景，去掉会变黑 */
+
+body {
+  font-family: "JetBrainsMono NFM", "Microsoft YaHei 2Cell", "微软雅黑", Consolas !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  color: var(--fg-color) !important;
+  background-color: var(--bg-color) !important;
+  padding: 20px !important;
+  margin: 0 auto;
+  word-wrap: break-word;
+  overflow-wrap: break-word !important;
+  max-width: none !important;
+  width: auto !important;
+}
+
+/* 导出（HTML/PDF）时 body 带 typora-export 类，去掉背景让页边距为白色 */
+
+body.typora-export {
+  background-color: transparent !important;
+}
+
+body > *:first-child {
+  margin-top: 0 !important;
+}
+
+body > *:last-child {
+  margin-bottom: 0 !important;
+}
+
+p,
+blockquote,
+ul,
+ol,
+dl,
+table,
+pre {
+  margin: 15px 0;
+}
+
+/* ---------- 标题 ---------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 20px 0 10px;
+  padding: 0 !important;
+  font-weight: 300 !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+:is(h1, h2, h3, h4, h5, h6) code,
+:is(h1, h2, h3, h4, h5, h6) tt {
+  font-size: inherit !important;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+  border-bottom: 1px solid var(--border-subtle) !important;
+  padding-left: 15px !important;
+  position: relative;
+}
+
+h1 {
+  font-size: 28px !important;
+  color: var(--h1-color) !important;
+}
+
+h2 {
+  font-size: 26px !important;
+  color: var(--h2-color) !important;
+}
+
+h3 {
+  font-size: 22px !important;
+  color: var(--h3-color) !important;
+}
+
+h4 {
+  font-size: 20px !important;
+  color: var(--h4-color) !important;
+}
+
+h5 {
+  font-size: 18px !important;
+  color: var(--h5-color) !important;
+}
+
+h6 {
+  font-size: 16px !important;
+}
+
+h2::before,
+h3::before,
+h4::before,
+h5::before,
+h6::before {
+  content: "";
+  width: 5px;
+  background: var(--sidebar-bar) !important;
+  position: absolute;
+  left: 0;
+  height: 75%;
+  top: 12%;
+}
+
+body > h1:first-child,
+body > h1:first-child + h2,
+body > h2:first-child,
+body > h3:first-child,
+body > h4:first-child,
+body > h5:first-child,
+body > h6:first-child,
+a:first-child h1,
+a:first-child h2,
+a:first-child h3,
+a:first-child h4,
+a:first-child h5,
+a:first-child h6 {
+  margin-top: 0;
+  padding-top: 0 !important;
+}
+
+h1 + p,
+h2 + p,
+h3 + p,
+h4 + p,
+h5 + p,
+h6 + p {
+  margin-top: 10px;
+}
+
+/* ---------- 链接 ---------- */
+
+a {
+  color: var(--link-color) !important;
+  text-decoration: none !important;
+}
+
+a:hover {
+  text-decoration: underline !important;
+}
+
+/* ---------- 列表 ---------- */
+
+ul,
+ol {
+  padding-left: 30px !important;
+}
+
+dl {
+  padding: 0 !important;
+}
+
+dl dt {
+  font-size: 13px !important;
+  font-weight: bold !important;
+  font-style: italic;
+  padding: 0 !important;
+  margin: 15px 0 5px;
+}
+
+dl dd {
+  margin: 0 0 15px;
+  padding: 0 15px !important;
+}
+
+/* ---------- 间距 ---------- */
+
+ul li > :first-child,
+ol li > :first-child,
+ul li ul:first-of-type,
+ol li ol:first-of-type,
+ul li ol:first-of-type,
+ol li ul:first-of-type,
+dl dt > :first-child,
+dl dd > :first-child,
+blockquote > :first-child {
+  margin-top: 0;
+}
+
+ul ul,
+ul ol,
+ol ol,
+ol ul,
+dl dt > :last-child,
+dl dd > :last-child,
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 代码 ---------- */
+
+html body pre code,
+html body pre tt,
+html body code,
+html body tt {
+  font-size: 14px !important;
+  font-family: "JetBrainsMono NFM", "Microsoft YaHei 2Cell", "微软雅黑", Consolas !important;
+}
+
+html body code,
+html body tt {
+  color: var(--fg-color) !important;
+  background-color: var(--inline-code-bg) !important;
+  margin: 0;
+  padding: 0 !important;
+  border: 1px solid var(--inline-code-border) !important;
+  border-radius: 3px !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+html body :not(pre) > code *:not([class]) {
+  color: var(--fg-color) !important;
+  background-color: var(--inline-code-bg) !important;
+}
+
+html body pre code,
+html body pre tt,
+html body .md-fences code,
+html body .CodeMirror code,
+html body .cm-s-inner code {
+  margin: 0;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+}
+
+html body pre,
+html body pre code,
+html body code {
+  white-space: pre-wrap !important;
+  word-break: break-all !important;
+  overflow-wrap: break-word !important;
+  line-break: anywhere !important;
+  overflow: visible !important;
+  overflow-x: visible !important;
+}
+
+html body pre span:not(.lineno):not(.line-number):not(.cm-line):not([class^="cm-"]),
+html body pre code span:not(.lineno):not(.line-number):not(.cm-line):not([class^="cm-"]) {
+  display: inline !important;
+  white-space: pre-wrap !important;
+  word-break: break-all !important;
+  overflow-wrap: break-word !important;
+  line-break: anywhere !important;
+}
+
+html body pre span[class^="cm-"] {
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  line-break: auto !important;
+}
+
+pre {
+  color: var(--fg-color) !important;
+  background-color: var(--pre-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  font-size: 13px !important;
+  line-height: 19px !important;
+  padding: 6px 10px !important;
+  border-radius: 3px !important;
+}
+
+/* Typora 代码块内部每一行本身是 <pre class="CodeMirror-line">，不能套用代码块的边框和背景 */
+
+html body pre.CodeMirror-line,
+html body pre.CodeMirror-line-like,
+html body .CodeMirror-code pre,
+html body .CodeMirror-measure pre {
+  color: inherit !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 4px !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  white-space: pre-wrap !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  line-break: auto !important;
+  overflow: visible !important;
+}
+
+kbd {
+  background-color: #dddddd !important;
+  background-image: linear-gradient(#f1f1f1, #dddddd) !important;
+  background-repeat: repeat-x;
+  border-color: #dddddd #cccccc #cccccc #dddddd !important;
+  border-radius: 2px !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  font-family: "JetBrainsMono NFM", "Microsoft YaHei 2Cell", "微软雅黑", Consolas !important;
+  line-height: 10px !important;
+  padding: 1px 4px !important;
+}
+
+/* ---------- 引用 ---------- */
+
+blockquote {
+  border-top: 1px dotted var(--blockquote-border) !important;
+  border-bottom: 1px dotted var(--blockquote-border) !important;
+  padding: 0 15px !important;
+  background-color: var(--blockquote-bg) !important;
+  color: var(--blockquote-color) !important;
+}
+
+/* ---------- 分割线 ---------- */
+
+hr {
+  clear: both;
+  margin: 15px 0;
+  height: 0;
+  overflow: hidden;
+  border: none !important;
+  background: transparent !important;
+  border-bottom: 4px solid var(--hr-color) !important;
+  padding: 0 !important;
+}
+
+/* ---------- 表格 ---------- */
+
+table {
+  max-width: 100% !important;
+}
+
+table th {
+  font-weight: bold !important;
+}
+
+table th,
+table td {
+  border: 1px solid var(--border-subtle) !important;
+  padding: 6px 13px !important;
+  overflow-wrap: anywhere !important;
+}
+
+table tr {
+  border-top: 1px solid var(--border-subtle) !important;
+  background-color: var(--table-bg) !important;
+}
+
+table tr:nth-child(2n) {
+  background-color: var(--table-bg-alt) !important;
+}
+
+/* ---------- 图片 ---------- */
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- 任务列表 ---------- */
+
+.task-list {
+  padding-left: 10px !important;
+  margin-bottom: 0;
+}
+
+.task-list li {
+  margin-left: 20px;
+}
+
+.task-list-item {
+  list-style-type: none;
+  padding-left: 10px !important;
+}
+
+.task-list-item label {
+  font-weight: 400 !important;
+}
+
+.task-list-item.enabled label {
+  cursor: pointer;
+}
+
+.task-list-item + .task-list-item {
+  margin-top: 3px;
+}
+
+.task-list-item-checkbox {
+  display: inline-block;
+  margin-left: -20px;
+  margin-right: 3px;
+  vertical-align: 1px;
+}
+
+/* ---------- 代码高亮：Typora CodeMirror ---------- */
+
+.CodeMirror {
+  font-family: "JetBrainsMono NFM", "Microsoft YaHei 2Cell", "微软雅黑", Consolas, monospace;
+}
+
+.CodeMirror .cm-comment {
+  color: #008000;
+}
+
+.CodeMirror .cm-keyword,
+.CodeMirror .cm-operator {
+  font-weight: bold;
+}
+
+.CodeMirror .cm-number,
+.CodeMirror .cm-atom {
+  color: #009999;
+}
+
+.CodeMirror .cm-string,
+.CodeMirror .cm-string-2 {
+  color: #d14;
+}
+
+.CodeMirror .cm-def {
+  color: #990000;
+  font-weight: bold;
+}
+
+.CodeMirror .cm-type {
+  color: #445588;
+  font-weight: bold;
+}
+
+.CodeMirror .cm-builtin,
+.CodeMirror .cm-qualifier {
+  color: #0086b3;
+}
+
+.CodeMirror .cm-variable,
+.CodeMirror .cm-variable-2,
+.CodeMirror .cm-variable-3,
+.CodeMirror .cm-property,
+.CodeMirror .cm-attribute {
+  color: #008080;
+}
+
+.CodeMirror .cm-tag {
+  color: #000080;
+}
+
+.CodeMirror .cm-meta {
+  color: #555555;
+}
+
+.CodeMirror .cm-link {
+  color: var(--link-color);
+}
+
+.CodeMirror .cm-header {
+  color: var(--h1-color);
+}
+
+.CodeMirror .cm-quote {
+  color: var(--blockquote-color);
+}
+
+.CodeMirror .cm-strong {
+  font-weight: bold;
+}
+
+.CodeMirror .cm-em {
+  font-style: italic;
+}
+
+.CodeMirror .cm-error {
+  color: #a61717;
+  background-color: #e3d2d2;
+}
+
+/* ---------- 打印 ---------- */
+
+@media print {
+  html,
+  body,
+  body * {
+    -webkit-print-color-adjust: economy !important;
+    print-color-adjust: economy !important;
+    overflow: visible !important;
+  }
+
+  /* Typora 导出 PDF 会强制打印背景，economy 挡不住，需显式置透明。
+     行内代码和表格不在此列：它们的背景色要保留到 PDF */
+
+  html,
+  body,
+  #write,
+  .typora-export,
+  blockquote,
+  pre,
+  kbd {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  /* 打印时去掉编辑器的留白和宽度限制，页边距只由 @page 决定 */
+
+  html,
+  body,
+  #write,
+  .typora-export {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: auto !important;
+  }
+
+  html,
+  body,
+  div,
+  article,
+  section,
+  pre,
+  pre code {
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  body,
+  article,
+  section,
+  pre,
+  pre code {
+    display: block !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  pre,
+  pre code {
+    border-radius: 0 !important;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    orphans: 1 !important;
+    widows: 1 !important;
+  }
+
+  /* Typora 导出 PDF 时 fences 仍带着 CodeMirror 编辑器结构：
+     内层容器/工具栏的边框会叠出第二条竖线和横线，
+     滚动条填充块、textarea 拖拽角标会变成右侧的斜纹小方块。
+     打印时隐藏全部编辑器装饰，只保留最外层一圈边框 */
+
+  .md-fences .code-toolbar,
+  .md-fences [cm-not-content="true"],
+  .md-fences .CodeMirror-gutters,
+  .md-fences .CodeMirror-gutter-filler,
+  .md-fences .CodeMirror-scrollbar-filler,
+  .md-fences .CodeMirror-vscrollbar,
+  .md-fences .CodeMirror-hscrollbar,
+  .md-fences .CodeMirror-cursors,
+  .md-fences .CodeMirror-measure,
+  .md-fences [class*="resize"],
+  .md-fences textarea,
+  .md-fences::before,
+  .md-fences::after {
+    display: none !important;
+  }
+
+  /* 清掉所有内层边框/背景/阴影（行号槽、活动行、sizer 的占位 border 等），
+     语法高亮只靠 color，不受影响 */
+
+  .md-fences *,
+  .md-fences *::before,
+  .md-fences *::after {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  .md-fences {
+    border: 1px solid var(--border-subtle) !important;
+  }
+
+  /* 去掉为滚动条预留的负 margin / 占位 padding 和固定高度，让代码回到正常文档流 */
+
+  .md-fences .CodeMirror,
+  .md-fences .CodeMirror-scroll,
+  .md-fences .CodeMirror-sizer,
+  .md-fences .CodeMirror-lines,
+  .md-fences .CodeMirror-code {
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    border-left: 5px solid var(--sidebar-bar) !important;
+  }
+
+  h2::before,
+  h3::before,
+  h4::before,
+  h5::before,
+  h6::before {
+    display: none !important;
+  }
+
+  img,
+  table tr,
+  kbd,
+  hr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  table {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tfoot {
+    display: table-footer-group;
+  }
+}
+
+/* PDF 导出页边距（Typora 导出对话框里的边距设置若与此冲突，以对话框为准） */
+
+@page {
+  margin: 14mm 12mm;
+}
