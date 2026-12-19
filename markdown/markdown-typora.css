@@ -135,7 +135,7 @@ video {
 /* body 背景保持米色：Typora 菜单栏/窗口颜色取自 body 背景，去掉会变黑 */
 
 body {
-  font-family: "JetBrainsMono NFM", "Microsoft YaHei 2Cell", "微软雅黑", Consolas !important;
+  font-family: "CodexMono EA SemiBold" !important;
   font-size: 14px !important;
   line-height: 1.6 !important;
   color: var(--fg-color) !important;
@@ -336,7 +336,7 @@ html body pre tt,
 html body code,
 html body tt {
   font-size: 14px !important;
-  font-family: "JetBrainsMono NFM", "Microsoft YaHei 2Cell", "微软雅黑", Consolas !important;
+  font-family: "CodexMono EA SemiBold" !important;
 }
 
 html body code,
@@ -433,7 +433,7 @@ kbd {
   border-radius: 2px !important;
   border-style: solid !important;
   border-width: 1px !important;
-  font-family: "JetBrainsMono NFM", "Microsoft YaHei 2Cell", "微软雅黑", Consolas !important;
+  font-family: "CodexMono EA SemiBold" !important;
   line-height: 10px !important;
   padding: 1px 4px !important;
 }
@@ -532,7 +532,7 @@ img {
 /* ---------- 代码高亮：Typora CodeMirror ---------- */
 
 .CodeMirror {
-  font-family: "JetBrainsMono NFM", "Microsoft YaHei 2Cell", "微软雅黑", Consolas, monospace;
+  font-family: "CodexMono EA SemiBold" monospace;
 }
 
 .CodeMirror .cm-comment {
