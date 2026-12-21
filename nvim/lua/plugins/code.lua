@@ -36,10 +36,10 @@ return {
             -- main分支setup只接受install_dir，highlight禁用逻辑放到下面的FileType autocmd
             ts.setup({})
             -- 替换原来 ensure_installed
-            ts.install({ "c", "cpp", "yang", "java" })
+            ts.install({ "c", "cpp", "python", "java" })
             -- 自动开启treesitter高亮
             vim.api.nvim_create_autocmd("FileType", {
-                pattern = { "c", "cpp", "yang", "java" },
+                pattern = { "c", "cpp", "python", "java" },
                 callback = function(ev)
                     if vim.api.nvim_buf_line_count(ev.buf) > 50000 then
                         return
