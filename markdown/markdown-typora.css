@@ -610,6 +610,11 @@ img {
   background-color: #e3d2d2;
 }
 
+p .md-image:only-child {
+  width: auto;
+  text-align: left;
+}
+
 /* ---------- 打印 ---------- */
 
 @media print {
